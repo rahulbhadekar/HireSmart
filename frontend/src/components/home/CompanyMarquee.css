@@ -1,0 +1,261 @@
+
+/* =========================================
+   HireSmart Premium Company Logo Marquee
+========================================= */
+
+
+/* Marquee viewport */
+
+.company-marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
+
+/* Continuous animated track */
+
+.company-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+
+  animation-name: company-marquee-right;
+  animation-duration: var(--marquee-duration, 45s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+
+  will-change: transform;
+}
+
+
+/* Individual company groups */
+
+.company-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+
+  gap: 24px;
+  padding: 16px 24px 16px 0;
+
+  margin: 0;
+  list-style: none;
+}
+
+
+.company-marquee-item {
+  flex-shrink: 0;
+}
+
+
+/* Left-to-right animation */
+
+@keyframes company-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+
+/* Right-to-left animation support */
+
+@keyframes company-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+
+.company-marquee-track[data-direction='left'] {
+  animation-name: company-marquee-left;
+}
+
+
+/* Pause when the user requests it */
+
+.company-marquee-track[data-paused='true'] {
+  animation-play-state: paused;
+}
+
+
+/* Pause on mouse hover */
+
+@media (hover: hover) {
+  .company-marquee-viewport[data-pause-hover='true']:hover
+    .company-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+
+/* Pause when an item inside receives focus */
+
+.company-marquee-viewport[data-pause-focus='true']:focus-within
+  .company-marquee-track {
+  animation-play-state: paused;
+}
+
+
+/* Desktop spacing */
+
+@media (min-width: 640px) {
+  .company-marquee-group {
+    gap: 36px;
+    padding-right: 36px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+}
+
+
+/* Mobile optimization */
+
+@media (max-width: 639px) {
+  .company-marquee-viewport {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 5%,
+      #000 95%,
+      transparent 100%
+    );
+
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 5%,
+      #000 95%,
+      transparent 100%
+    );
+  }
+}
+
+
+/* Accessible static layout */
+
+.company-marquee-viewport[data-static='true'] {
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+
+.company-marquee-viewport[data-static='true']
+  .company-marquee-track {
+  width: 100%;
+  animation: none;
+  transform: none;
+  will-change: auto;
+}
+
+
+.company-marquee-viewport[data-static='true']
+  .company-marquee-group {
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-right: 0;
+}
+
+
+.company-marquee-viewport[data-static='true']
+  .company-marquee-group[aria-hidden='true'] {
+  display: none;
+}
+
+
+/* CSS-level reduced-motion protection */
+
+@media (prefers-reduced-motion: reduce) {
+  .company-marquee-viewport {
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .company-marquee-track {
+    width: 100%;
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .company-marquee-group {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .company-marquee-group[aria-hidden='true'] {
+    display: none;
+  }
+}
+
+
+/* Minimal animation control */
+
+.company-marquee-control {
+  opacity: 1;
+  transition:
+    opacity 250ms ease,
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+
+/* Hide control on desktop by default */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .company-marquee-control {
+    opacity: 0;
+  }
+
+  .company-showcase-section:hover
+    .company-marquee-control,
+
+  .company-showcase-section:focus-within
+    .company-marquee-control,
+
+  .company-marquee-control:focus-visible {
+    opacity: 1;
+  }
+
+}
+
+
+/* Reduced motion support */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .company-marquee-control {
+    transition: none;
+  }
+
+}

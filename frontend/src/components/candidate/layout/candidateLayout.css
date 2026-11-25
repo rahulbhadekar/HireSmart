@@ -1,0 +1,41 @@
+
+/* HireSmart Candidate Workspace Scrollbars */
+
+.candidate-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+
+/* Chromium and Safari */
+
+.candidate-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.candidate-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.candidate-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.candidate-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #a78bfa;
+}
+
+.candidate-scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+
+/* High Contrast Accessibility */
+
+@media (forced-colors: active) {
+  .candidate-scrollbar {
+    scrollbar-color: auto;
+  }
+}

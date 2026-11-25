@@ -1,0 +1,571 @@
+import {
+  Routes,
+  Route,
+  Navigate,
+} from 'react-router-dom'
+
+
+// ==========================================
+// Layouts
+// ==========================================
+
+import MainLayout from '@/layouts/MainLayout'
+import CandidateLayout from '@/layouts/CandidateLayout'
+import RecruiterLayout from '@/layouts/RecruiterLayout'
+
+
+// ==========================================
+// Protected Routes
+// ==========================================
+
+import ProtectedRoute from '@/routes/ProtectedRoute'
+
+
+// ==========================================
+// Public Pages
+// ==========================================
+
+import HomePage from '@/pages/public/HomePage'
+
+
+// ==========================================
+// Candidate Pages
+// ==========================================
+
+import CandidateDashboard from '@/pages/candidate/CandidateDashboard'
+import CandidateProfile from '@/pages/candidate/CandidateProfile'
+import CandidateSkills from '@/pages/candidate/CandidateSkills'
+import CandidateEducation from '@/pages/candidate/CandidateEducation'
+import CandidateExperience from '@/pages/candidate/CandidateExperience'
+import CandidateResumes from '@/pages/candidate/CandidateResumes'
+import CandidateResumeAnalysis from '@/pages/candidate/CandidateResumeAnalysis'
+import CandidateJobMatchAnalysis from '@/pages/candidate/CandidateJobMatchAnalysis'
+import CandidateSkillGapAnalysis from '@/pages/candidate/CandidateSkillGapAnalysis'
+import CandidateJobRecommendations from '@/pages/candidate/CandidateJobRecommendations'
+import CandidateResumeImprovements from '@/pages/candidate/CandidateResumeImprovements'
+import CandidateSavedJobs from '@/pages/candidate/CandidateSavedJobs'
+import CandidateApplications from '@/pages/candidate/CandidateApplications'
+import CandidateNotifications from '@/pages/candidate/CandidateNotifications'
+import CandidateSettings from '@/pages/candidate/CandidateSettings'
+
+
+// ==========================================
+// Authentication Pages
+// ==========================================
+
+import LoginPage from '@/pages/auth/LoginPage'
+import RegisterPage from '@/pages/auth/RegisterPage'
+
+
+// ==========================================
+// Error Pages
+// ==========================================
+
+import NotFoundPage from '@/pages/errors/NotFoundPage'
+import ForbiddenPage from '@/pages/errors/ForbiddenPage'
+
+
+// ==========================================
+// Common Components
+// ==========================================
+
+import PlaceholderPage from '@/components/common/PlaceholderPage'
+
+import CandidatePlaceholderPage from '@/components/candidate/common/CandidatePlaceholderPage'
+
+import RecruiterPlaceholderPage from '@/components/recruiter/common/RecruiterPlaceholderPage'
+
+
+// ==========================================
+// Development Test Pages
+// ==========================================
+
+import ApiTestPage from '@/pages/public/ApiTestPage'
+import AuthTestPage from '@/pages/public/AuthTestPage'
+
+
+// ==========================================
+// Public Routes
+// ==========================================
+
+const publicRoutes = [
+  {
+    path: '/jobs',
+    title: 'Browse Jobs',
+  },
+  {
+    path: '/jobs/:id',
+    title: 'Job Details',
+  },
+  {
+    path: '/about',
+    title: 'About HireSmart',
+  },
+  {
+    path: '/contact',
+    title: 'Contact Us',
+  },
+]
+
+
+// ==========================================
+// Application Routes
+// ==========================================
+
+function AppRoutes() {
+  return (
+    <Routes>
+
+      {/* =====================================
+          Global Website Layout
+      ====================================== */}
+
+      <Route element={<MainLayout />}>
+
+        <Route
+          path="/"
+          element={<HomePage />}
+        />
+
+        {publicRoutes.map((route) => (
+          <Route
+            key={route.path}
+            path={route.path}
+            element={
+              <PlaceholderPage
+                title={route.title}
+                description="This page is currently under development."
+              />
+            }
+          />
+        ))}
+
+      </Route>
+
+
+      {/* =====================================
+          Protected Recruiter Workspace
+          Step 252 - In Progress
+      ====================================== */}
+
+      <Route
+        element={
+          <ProtectedRoute
+            allowedRoles={['RECRUITER']}
+          />
+        }
+      >
+
+        <Route
+          path="/recruiter"
+          element={<RecruiterLayout />}
+        >
+
+          <Route
+            index
+            element={
+              <Navigate
+                to="dashboard"
+                replace
+              />
+            }
+          />
+
+
+          {/* =====================================
+              Recruiter Dashboard
+              Step 253 - Pending
+          ====================================== */}
+
+          <Route
+            path="dashboard"
+            element={<RecruiterPlaceholderPage />}
+          />
+
+
+          {/* =====================================
+              Recruiter Professional Profile
+              Step 254 - Pending
+          ====================================== */}
+
+          <Route
+            path="profile"
+            element={<RecruiterPlaceholderPage />}
+          />
+
+
+          {/* =====================================
+              Company Management
+              Step 255 - Pending
+          ====================================== */}
+
+          <Route
+            path="company"
+            element={<RecruiterPlaceholderPage />}
+          />
+
+
+          {/* =====================================
+              Post a Job
+              Step 256 - Pending
+          ====================================== */}
+
+          <Route
+            path="post-job"
+            element={<RecruiterPlaceholderPage />}
+          />
+
+
+          {/* =====================================
+              Manage Jobs
+              Step 257 - Pending
+          ====================================== */}
+
+          <Route
+            path="jobs"
+            element={<RecruiterPlaceholderPage />}
+          />
+
+
+          {/* =====================================
+              Manage Applications
+              Step 258 - Pending
+          ====================================== */}
+
+          <Route
+            path="applications"
+            element={<RecruiterPlaceholderPage />}
+          />
+
+
+          {/* =====================================
+              AI Candidate Matching
+              Step 259 - Pending
+          ====================================== */}
+
+          <Route
+            path="candidate-matching"
+            element={<RecruiterPlaceholderPage />}
+          />
+
+
+          {/* =====================================
+              Shortlisted Candidates
+              Step 260 - Pending
+          ====================================== */}
+
+          <Route
+            path="shortlisted"
+            element={<RecruiterPlaceholderPage />}
+          />
+
+
+          {/* =====================================
+              Recruiter Notifications
+              Step 261 - Pending
+          ====================================== */}
+
+          <Route
+            path="notifications"
+            element={<RecruiterPlaceholderPage />}
+          />
+
+
+          {/* =====================================
+              Recruiter Settings
+              Step 262 - Pending
+          ====================================== */}
+
+          <Route
+            path="settings"
+            element={<RecruiterPlaceholderPage />}
+          />
+
+
+          {/* Unknown Recruiter Workspace Page */}
+
+          <Route
+            path="*"
+            element={
+              <RecruiterPlaceholderPage
+                notFound
+              />
+            }
+          />
+
+        </Route>
+
+      </Route>
+
+
+      {/* =====================================
+          Protected Candidate Workspace
+      ====================================== */}
+
+      <Route
+        element={
+          <ProtectedRoute
+            allowedRoles={['CANDIDATE']}
+          />
+        }
+      >
+
+        <Route
+          path="/candidate"
+          element={<CandidateLayout />}
+        >
+
+          <Route
+            index
+            element={
+              <Navigate
+                to="dashboard"
+                replace
+              />
+            }
+          />
+
+
+          {/* =====================================
+              Candidate Dashboard
+              Step 237 - Completed
+          ====================================== */}
+
+          <Route
+            path="dashboard"
+            element={<CandidateDashboard />}
+          />
+
+
+          {/* =====================================
+              Candidate Professional Profile
+              Step 238 - Completed
+          ====================================== */}
+
+          <Route
+            path="profile"
+            element={<CandidateProfile />}
+          />
+
+
+          {/* =====================================
+              Candidate Skills Management
+              Step 239 - Completed
+          ====================================== */}
+
+          <Route
+            path="skills"
+            element={<CandidateSkills />}
+          />
+
+
+          {/* =====================================
+              Candidate Education Management
+              Step 240 - Completed
+          ====================================== */}
+
+          <Route
+            path="education"
+            element={<CandidateEducation />}
+          />
+
+
+          {/* =====================================
+              Candidate Experience Management
+              Step 241 - Completed
+          ====================================== */}
+
+          <Route
+            path="experience"
+            element={<CandidateExperience />}
+          />
+
+
+          {/* =====================================
+              Candidate Resume Management
+              Step 242 - Completed
+          ====================================== */}
+
+          <Route
+            path="resumes"
+            element={<CandidateResumes />}
+          />
+
+
+          {/* =====================================
+              Candidate Resume Analysis
+              Step 243 - Completed
+          ====================================== */}
+
+          <Route
+            path="resume-analysis"
+            element={<CandidateResumeAnalysis />}
+          />
+
+
+          {/* =====================================
+              Candidate Job Match Analysis
+              Step 244 - Completed
+          ====================================== */}
+
+          <Route
+            path="job-match"
+            element={<CandidateJobMatchAnalysis />}
+          />
+
+
+          {/* =====================================
+              Candidate Skill Gap Analysis
+              Step 245 - Completed
+          ====================================== */}
+
+          <Route
+            path="skill-gap"
+            element={<CandidateSkillGapAnalysis />}
+          />
+
+
+          {/* =====================================
+              Candidate Job Recommendations
+              Step 246 - Completed
+          ====================================== */}
+
+          <Route
+            path="recommendations"
+            element={<CandidateJobRecommendations />}
+          />
+
+
+          {/* =====================================
+              Candidate Resume Improvements
+              Step 247 - Completed
+          ====================================== */}
+
+          <Route
+            path="improvements"
+            element={<CandidateResumeImprovements />}
+          />
+
+
+          {/* =====================================
+              Candidate Saved Jobs
+              Step 248 - Completed
+          ====================================== */}
+
+          <Route
+            path="saved-jobs"
+            element={<CandidateSavedJobs />}
+          />
+
+
+          {/* =====================================
+              Candidate My Applications
+              Step 249 - Completed
+          ====================================== */}
+
+          <Route
+            path="applications"
+            element={<CandidateApplications />}
+          />
+
+
+          {/* =====================================
+              Candidate Notifications
+              Step 250 - Completed
+          ====================================== */}
+
+          <Route
+            path="notifications"
+            element={<CandidateNotifications />}
+          />
+
+
+          {/* =====================================
+              Candidate Settings
+              Step 251 - Completed
+          ====================================== */}
+
+          <Route
+            path="settings"
+            element={<CandidateSettings />}
+          />
+
+
+          {/* Unknown Candidate Workspace Page */}
+
+          <Route
+            path="*"
+            element={
+              <CandidatePlaceholderPage
+                title="Workspace Page Not Found"
+                description="The requested candidate workspace page does not exist."
+                notFound
+              />
+            }
+          />
+
+        </Route>
+
+      </Route>
+
+
+      {/* =====================================
+          Standalone Authentication Pages
+      ====================================== */}
+
+      <Route
+        path="/login"
+        element={<LoginPage />}
+      />
+
+      <Route
+        path="/register"
+        element={<RegisterPage />}
+      />
+
+
+      {/* =====================================
+          Development-Only Testing Routes
+      ====================================== */}
+
+      {import.meta.env.DEV && (
+        <>
+
+          <Route
+            path="/api-test"
+            element={<ApiTestPage />}
+          />
+
+          <Route
+            path="/auth-test"
+            element={<AuthTestPage />}
+          />
+
+        </>
+      )}
+
+
+      {/* =====================================
+          Forbidden Page
+      ====================================== */}
+
+      <Route
+        path="/403"
+        element={<ForbiddenPage />}
+      />
+
+
+      {/* =====================================
+          Not Found Page
+      ====================================== */}
+
+      <Route
+        path="*"
+        element={<NotFoundPage />}
+      />
+
+    </Routes>
+  )
+}
+
+export default AppRoutes

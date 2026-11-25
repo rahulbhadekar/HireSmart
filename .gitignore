@@ -1,0 +1,69 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environment
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Django
+*.sqlite3
+media/
+staticfiles/
+*.log
+
+# React and Node.js
+node_modules/
+dist/
+build/
+coverage/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+
+
+# Security and private credentials
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account.json
+service-account-*.json
+secrets.json
+
+# Database backups
+*.sql.gz
+*.dump
+*.bak
+
+# Testing and coverage
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Frontend build
+dist-ssr/
+.vite/
+
+# Local development notes
+/backend/recruiter_backend.txt
+/frontend/recruiter_frontend.txt

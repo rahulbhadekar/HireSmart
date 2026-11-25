@@ -1,0 +1,29 @@
+﻿.recruiter-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 transparent;
+}
+.recruiter-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.recruiter-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.recruiter-scrollbar::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 999px;
+}
+.recruiter-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+aside .recruiter-scrollbar {
+  scrollbar-color: #334155 transparent;
+}
+aside .recruiter-scrollbar::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+@media (prefers-reduced-motion: reduce) {
+  .recruiter-scrollbar {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,81 @@
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-primary-light: #dbeafe;
+
+  --color-ai: #7c3aed;
+  --color-ai-light: #ede9fe;
+
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
+  --color-danger: #dc2626;
+
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+
+  --color-heading: #0f172a;
+  --color-body: #475569;
+  --color-muted: #64748b;
+  --color-border: #e2e8f0;
+
+  --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 min-h-screen bg-background text-body font-sans antialiased;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  button:disabled {
+    @apply cursor-not-allowed;
+  }
+
+  a {
+    @apply no-underline;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+    rounded-lg bg-primary px-5 py-3 font-medium
+    text-white transition-colors hover:bg-primary-dark
+    focus-visible:outline-2 focus-visible:outline-offset-2
+    focus-visible:outline-primary disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+    rounded-lg border border-border bg-white px-5 py-3
+    font-medium text-heading transition-colors
+    hover:bg-slate-100 focus-visible:outline-2
+    focus-visible:outline-offset-2
+    focus-visible:outline-primary disabled:opacity-50;
+  }
+
+  .app-card {
+    @apply rounded-xl border border-border bg-white p-6 shadow-sm;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-border
+    bg-white px-4 py-3 text-heading outline-none
+    transition-colors placeholder:text-muted
+    focus:border-primary focus:ring-2 focus:ring-primary/20;
+  }
+}
