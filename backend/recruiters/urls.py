@@ -1,5 +1,5 @@
 
-from django.urls import path
+from django.urls import path, include
 
 from .views import (
     RecruiterProfileView,
@@ -10,13 +10,13 @@ from .views import (
 urlpatterns = [
 
     # ==========================================
-    # Recruiter Profile API
+    # Step 254 - Recruiter Profile API
     # ==========================================
 
     path(
         "profile/",
         RecruiterProfileView.as_view(),
-        name="recruiter-profile"
+        name="recruiter-profile",
     ),
 
     # ==========================================
@@ -26,7 +26,15 @@ urlpatterns = [
     path(
         "dashboard/",
         RecruiterDashboardView.as_view(),
-        name="recruiter-dashboard"
+        name="recruiter-dashboard",
     ),
 
+    # ==========================================
+    # Step 259 - AI Candidate Matching APIs
+    # ==========================================
+
+    path(
+        "matching/",
+        include("recruiters.matching_urls"),
+    ),
 ]

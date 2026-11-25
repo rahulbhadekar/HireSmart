@@ -1,0 +1,2986 @@
+
+/* ==========================================
+   HireSmart - AI Candidate Matching
+   Step 259.18
+========================================== */
+
+.rcm-page {
+  --rcm-primary: #6366f1;
+  --rcm-text: #172033;
+  --rcm-muted: #64748b;
+  --rcm-border: #e2e8f0;
+  --rcm-surface: #ffffff;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  color: var(--rcm-text);
+}
+
+
+/* ==========================================
+   Hero Section
+========================================== */
+
+.rcm-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px;
+  overflow: hidden;
+  border-radius: 24px;
+  color: #ffffff;
+  background:
+    radial-gradient(
+      circle at 95% 0%,
+      rgba(129, 140, 248, 0.4),
+      transparent 42%
+    ),
+    linear-gradient(
+      120deg,
+      #111827,
+      #1e1b4b 65%,
+      #312e81
+    );
+}
+
+.rcm-hero-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.rcm-hero-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 20px;
+  background: rgba(129, 140, 248, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.rcm-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #a5b4fc;
+  margin-bottom: 8px;
+}
+
+.rcm-hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.rcm-hero p:not(.rcm-eyebrow) {
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.rcm-refresh-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.rcm-refresh-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.rcm-refresh-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* ==========================================
+   Privacy Notice
+========================================== */
+
+.rcm-privacy-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid #c7d2fe;
+  border-radius: 16px;
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+.rcm-privacy-notice svg {
+  flex-shrink: 0;
+}
+
+.rcm-privacy-notice p {
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+
+/* ==========================================
+   Panels
+========================================== */
+
+.rcm-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--rcm-border);
+  border-radius: 18px;
+  background: var(--rcm-surface);
+}
+
+.rcm-panel h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.rcm-panel label {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.rcm-panel p {
+  font-size: 13px;
+  color: var(--rcm-muted);
+}
+
+.rcm-panel input,
+.rcm-panel select {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--rcm-border);
+  border-radius: 10px;
+  background: var(--rcm-surface);
+  color: var(--rcm-text);
+  font-size: 14px;
+}
+
+.rcm-panel input:focus,
+.rcm-panel select:focus {
+  outline: 2px solid #818cf8;
+  outline-offset: 2px;
+}
+
+
+/* ==========================================
+   Statistics
+========================================== */
+
+.rcm-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.rcm-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: var(--rcm-surface);
+  border: 1px solid var(--rcm-border);
+  border-radius: 18px;
+}
+
+.rcm-stat-card svg {
+  color: var(--rcm-primary);
+}
+
+.rcm-stat-card p {
+  color: var(--rcm-muted);
+  font-size: 13px;
+}
+
+.rcm-stat-card h2 {
+  font-size: 30px;
+  font-weight: 750;
+}
+
+
+/* ==========================================
+   Candidate Filters
+========================================== */
+
+.rcm-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.rcm-filter-row input {
+  flex: 1 1 220px;
+}
+
+.rcm-filter-row select {
+  flex: 1 1 150px;
+}
+
+
+/* ==========================================
+   Candidate List
+========================================== */
+
+.rcm-candidate-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rcm-candidate-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--rcm-border);
+  border-radius: 18px;
+  background: var(--rcm-surface);
+}
+
+.rcm-candidate-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.rcm-candidate-card p {
+  font-size: 13px;
+  color: var(--rcm-muted);
+  margin-top: 5px;
+}
+
+.rcm-candidate-card > div:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.rcm-candidate-card strong {
+  font-size: 26px;
+}
+
+
+/* ==========================================
+   Buttons
+========================================== */
+
+.rcm-panel button,
+.rcm-state button,
+.rcm-candidate-card button {
+  padding: 10px 16px;
+  border: 1px solid #c7d2fe;
+  border-radius: 10px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rcm-panel button:hover,
+.rcm-state button:hover,
+.rcm-candidate-card button:hover {
+  background: #e0e7ff;
+}
+
+.rcm-page button:focus-visible {
+  outline: 2px solid #818cf8;
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   Loading and Empty States
+========================================== */
+
+.rcm-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 220px;
+  padding: 36px 20px;
+  border: 1px solid var(--rcm-border);
+  border-radius: 18px;
+  background: var(--rcm-surface);
+  text-align: center;
+}
+
+.rcm-state svg {
+  color: var(--rcm-primary);
+}
+
+.rcm-state h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.rcm-state p {
+  color: var(--rcm-muted);
+  font-size: 14px;
+}
+
+
+/* ==========================================
+   Section Heading
+========================================== */
+
+.rcm-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+
+/* ==========================================
+   Footer
+========================================== */
+
+.rcm-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 0;
+  color: var(--rcm-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.rcm-footer svg {
+  flex-shrink: 0;
+}
+
+
+/* ==========================================
+   Animation
+========================================== */
+
+.rcm-spin {
+  animation: rcm-spin 1s linear infinite;
+}
+
+@keyframes rcm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rcm-spin {
+    animation: none;
+  }
+}
+
+
+/* ==========================================
+   Responsive Design
+========================================== */
+
+@media (max-width: 1100px) {
+
+  .rcm-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 640px) {
+
+  .rcm-page {
+    gap: 16px;
+  }
+
+  .rcm-hero {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 22px;
+    border-radius: 18px;
+  }
+
+  .rcm-hero-content {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .rcm-hero-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+  }
+
+  .rcm-stat-grid {
+    gap: 12px;
+  }
+
+  .rcm-stat-card {
+    padding: 16px;
+  }
+
+  .rcm-stat-card h2 {
+    font-size: 24px;
+  }
+
+  .rcm-panel,
+  .rcm-candidate-card {
+    padding: 18px;
+  }
+
+  .rcm-filter-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rcm-filter-row input,
+  .rcm-filter-row select {
+    flex: auto;
+    width: 100%;
+  }
+
+  .rcm-candidate-card > div:last-child {
+    align-items: flex-start;
+  }
+
+}
+
+
+
+/* ==========================================
+   Step 259.19 - Premium Job Selector
+========================================== */
+
+.rcm-job-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 26px;
+  border: 1px solid var(--rcm-border);
+  border-radius: 20px;
+  background: var(--rcm-surface);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.035);
+}
+
+.rcm-job-selector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.rcm-job-selector-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rcm-job-selector-icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: #eef2ff;
+  color: #6366f1;
+}
+
+.rcm-job-selector-heading h2 {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--rcm-text);
+}
+
+.rcm-job-selector-heading p {
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--rcm-muted);
+  line-height: 1.6;
+}
+
+.rcm-job-count {
+  padding: 7px 12px;
+  border: 1px solid #e0e7ff;
+  border-radius: 30px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* ==========================================
+   Job Dropdown
+========================================== */
+
+.rcm-job-select-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rcm-job-select-field label {
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.2px;
+  color: var(--rcm-muted);
+}
+
+.rcm-job-select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.rcm-job-select-wrapper select {
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  appearance: none;
+  padding: 14px 44px 14px 46px;
+  border: 1px solid var(--rcm-border);
+  border-radius: 13px;
+  background: #f8fafc;
+  color: var(--rcm-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.rcm-job-select-wrapper select:hover {
+  border-color: #a5b4fc;
+}
+
+.rcm-job-select-wrapper select:focus-visible {
+  outline: none;
+  border-color: #818cf8;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+.rcm-job-select-wrapper select:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.rcm-job-select-leading {
+  position: absolute;
+  left: 15px;
+  color: #6366f1;
+  pointer-events: none;
+}
+
+.rcm-job-select-arrow {
+  position: absolute;
+  right: 15px;
+  color: var(--rcm-muted);
+  pointer-events: none;
+}
+
+
+/* ==========================================
+   Selected Job Card
+========================================== */
+
+.rcm-selected-job {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 24px;
+  border: 1px solid #e0e7ff;
+  border-radius: 16px;
+  background:
+    linear-gradient(
+      135deg,
+      #f8faff,
+      #ffffff
+    );
+}
+
+.rcm-selected-job-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.rcm-selected-job-label {
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.4px;
+  color: #6366f1;
+}
+
+.rcm-selected-job-header h3 {
+  margin-top: 7px;
+  font-size: 21px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+  color: var(--rcm-text);
+}
+
+
+/* ==========================================
+   Job Status
+========================================== */
+
+.rcm-job-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.rcm-job-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.rcm-job-status-active {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.rcm-job-status-closed {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.rcm-job-status-draft {
+  color: #a16207;
+  background: #fef3c7;
+}
+
+.rcm-job-status-unknown {
+  color: #475569;
+  background: #f1f5f9;
+}
+
+
+/* ==========================================
+   Job Information Grid
+========================================== */
+
+.rcm-job-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  padding-top: 22px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.rcm-job-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.rcm-job-info-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 1px solid #e0e7ff;
+  border-radius: 11px;
+  background: #eef2ff;
+  color: #6366f1;
+}
+
+.rcm-job-info-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.rcm-job-info-content span {
+  font-size: 12px;
+  color: var(--rcm-muted);
+}
+
+.rcm-job-info-content strong {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  color: var(--rcm-text);
+}
+
+.rcm-job-created-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 12px;
+  color: var(--rcm-muted);
+}
+
+
+/* ==========================================
+   Responsive Job Selector
+========================================== */
+
+@media (max-width: 1100px) {
+
+  .rcm-job-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 640px) {
+
+  .rcm-job-selector {
+    padding: 18px;
+    gap: 20px;
+  }
+
+  .rcm-job-selector-heading h2 {
+    font-size: 17px;
+  }
+
+  .rcm-selected-job {
+    padding: 18px;
+  }
+
+  .rcm-selected-job-header h3 {
+    font-size: 18px;
+  }
+
+  .rcm-job-info-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .rcm-job-select-wrapper select {
+    font-size: 13px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .rcm-job-select-wrapper select {
+    transition: none;
+  }
+
+}
+
+
+
+
+/* ==========================================
+   Step 259.20 - Matching Statistics
+========================================== */
+
+.rcm-matching-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.rcm-overview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.rcm-overview-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rcm-overview-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: #eef2ff;
+  color: #6366f1;
+}
+
+.rcm-overview-heading h2 {
+  font-size: 21px;
+  font-weight: 750;
+  color: var(--rcm-text);
+}
+
+.rcm-overview-heading p {
+  margin-top: 4px;
+  color: var(--rcm-muted);
+  font-size: 13px;
+}
+
+.rcm-overview-source {
+  padding: 7px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 30px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* ==========================================
+   Statistics Grid
+========================================== */
+
+.rcm-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.rcm-metric-card {
+  --metric-color: #6366f1;
+  --metric-background: #eef2ff;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  min-height: 190px;
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid var(--rcm-border);
+  border-radius: 19px;
+  background: var(--rcm-surface);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.035);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.rcm-metric-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.07);
+}
+
+.rcm-metric-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rcm-metric-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--metric-background);
+  color: var(--metric-color);
+}
+
+.rcm-metric-decoration {
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: var(--metric-background);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.rcm-metric-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rcm-metric-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rcm-muted);
+}
+
+.rcm-metric-value {
+  font-size: clamp(25px, 2.4vw, 34px);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  color: var(--rcm-text);
+}
+
+.rcm-metric-description {
+  color: var(--rcm-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+
+/* ==========================================
+   Statistics Card Themes
+========================================== */
+
+.rcm-metric-indigo {
+  --metric-color: #6366f1;
+  --metric-background: #eef2ff;
+}
+
+.rcm-metric-green {
+  --metric-color: #16a34a;
+  --metric-background: #f0fdf4;
+}
+
+.rcm-metric-cyan {
+  --metric-color: #0891b2;
+  --metric-background: #ecfeff;
+}
+
+.rcm-metric-purple {
+  --metric-color: #9333ea;
+  --metric-background: #faf5ff;
+}
+
+.rcm-metric-amber {
+  --metric-color: #d97706;
+  --metric-background: #fffbeb;
+}
+
+.rcm-metric-orange {
+  --metric-color: #ea580c;
+  --metric-background: #fff7ed;
+}
+
+.rcm-metric-slate {
+  --metric-color: #64748b;
+  --metric-background: #f1f5f9;
+}
+
+.rcm-metric-blue {
+  --metric-color: #2563eb;
+  --metric-background: #eff6ff;
+}
+
+
+/* ==========================================
+   Evaluation Breakdown
+========================================== */
+
+.rcm-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 26px;
+  border: 1px solid var(--rcm-border);
+  border-radius: 20px;
+  background: var(--rcm-surface);
+}
+
+.rcm-breakdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.rcm-breakdown-header h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--rcm-text);
+}
+
+.rcm-breakdown-header p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--rcm-muted);
+}
+
+.rcm-breakdown-total {
+  padding: 8px 13px;
+  border-radius: 30px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+
+/* ==========================================
+   Evaluation Distribution Bar
+========================================== */
+
+.rcm-breakdown-bar {
+  display: flex;
+  width: 100%;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #e2e8f0;
+}
+
+.rcm-breakdown-segment {
+  height: 100%;
+  flex-shrink: 0;
+  transition: width 0.35s ease;
+}
+
+.rcm-segment-complete {
+  background: #16a34a;
+}
+
+.rcm-segment-partial {
+  background: #d97706;
+}
+
+.rcm-segment-insufficient {
+  background: #ea580c;
+}
+
+.rcm-segment-not-applicable {
+  background: #2563eb;
+}
+
+.rcm-segment-restricted {
+  background: #64748b;
+}
+
+
+/* ==========================================
+   Evaluation Legend
+========================================== */
+
+.rcm-breakdown-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 28px;
+}
+
+.rcm-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.rcm-legend-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--rcm-text);
+}
+
+.rcm-legend-dot {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.rcm-legend-value {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rcm-legend-value strong {
+  font-weight: 700;
+  color: var(--rcm-text);
+}
+
+.rcm-legend-value span {
+  min-width: 48px;
+  text-align: right;
+  color: var(--rcm-muted);
+}
+
+.rcm-breakdown-empty {
+  padding: 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: var(--rcm-muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+
+/* ==========================================
+   Statistics Notice
+========================================== */
+
+.rcm-statistics-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  background: #f8fafc;
+  color: #475569;
+}
+
+.rcm-statistics-notice svg {
+  flex-shrink: 0;
+  color: #6366f1;
+}
+
+.rcm-statistics-notice p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+
+/* ==========================================
+   Responsive Statistics
+========================================== */
+
+@media (max-width: 1200px) {
+
+  .rcm-metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .rcm-breakdown-legend {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 640px) {
+
+  .rcm-matching-overview {
+    gap: 16px;
+  }
+
+  .rcm-overview-heading h2 {
+    font-size: 18px;
+  }
+
+  .rcm-metric-grid {
+    gap: 12px;
+  }
+
+  .rcm-metric-card {
+    padding: 16px;
+    min-height: 170px;
+    gap: 16px;
+  }
+
+  .rcm-metric-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .rcm-metric-value {
+    font-size: 26px;
+  }
+
+  .rcm-metric-label {
+    font-size: 12px;
+  }
+
+  .rcm-breakdown {
+    padding: 18px;
+    gap: 18px;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .rcm-metric-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .rcm-metric-card,
+  .rcm-breakdown-segment {
+    transition: none;
+  }
+
+  .rcm-metric-card:hover {
+    transform: none;
+  }
+
+}
+
+
+/* ==========================================
+   Step 259.21 - Candidate Ranking Cards
+========================================== */
+
+.rcm-ranking-list-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.rcm-ranking-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.rcm-ranking-list-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rcm-ranking-list-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: #eef2ff;
+  color: #6366f1;
+}
+
+.rcm-ranking-list-heading h2 {
+  font-size: 20px;
+  font-weight: 750;
+  color: var(--rcm-text);
+}
+
+.rcm-ranking-list-heading p {
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--rcm-muted);
+}
+
+.rcm-ranking-result-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rcm-muted);
+}
+
+
+/* ==========================================
+   Ranking Grid
+========================================== */
+
+.rcm-ranking-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.rcm-ranking-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--rcm-border);
+  border-radius: 20px;
+  background: var(--rcm-surface);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.035);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.rcm-ranking-card:hover {
+  border-color: #c7d2fe;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+.rcm-ranking-selected {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+
+/* ==========================================
+   Candidate Identity
+========================================== */
+
+.rcm-ranking-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rcm-ranking-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.rcm-ranking-avatar {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: #eef2ff;
+  color: #6366f1;
+}
+
+.rcm-ranking-name {
+  min-width: 0;
+}
+
+.rcm-ranking-name h3 {
+  font-size: 17px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+  color: var(--rcm-text);
+}
+
+.rcm-ranking-name p {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--rcm-muted);
+}
+
+
+/* ==========================================
+   Evaluation Status
+========================================== */
+
+.rcm-evaluation-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.rcm-status-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.rcm-evaluation-complete {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.rcm-evaluation-partial {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.rcm-evaluation-insufficient {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.rcm-evaluation-not-applicable {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.rcm-evaluation-restricted {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+
+/* ==========================================
+   Match Score Circle
+========================================== */
+
+.rcm-score-circle {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.rcm-score-circle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rcm-score-circle-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.rcm-score-circle-content strong {
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+  color: var(--rcm-text);
+}
+
+.rcm-score-circle-content span {
+  font-size: 9px;
+  color: var(--rcm-muted);
+}
+
+.rcm-score-progress {
+  transition: stroke-dasharray 0.4s ease;
+}
+
+
+/* ==========================================
+   Candidate Metadata
+========================================== */
+
+.rcm-ranking-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rcm-border);
+}
+
+.rcm-ranking-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--rcm-muted);
+}
+
+.rcm-ranking-meta .rcm-rank-label {
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-weight: 700;
+}
+
+
+/* ==========================================
+   Evidence Coverage
+========================================== */
+
+.rcm-evidence-coverage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #e0e7ff;
+  border-radius: 10px;
+  background: #f8faff;
+  font-size: 12px;
+  color: #475569;
+}
+
+.rcm-evidence-coverage strong {
+  color: #4338ca;
+  font-weight: 700;
+}
+
+
+/* ==========================================
+   Component Score Progress
+========================================== */
+
+.rcm-component-scores {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rcm-candidate-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.rcm-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--rcm-muted);
+}
+
+.rcm-progress-heading strong {
+  font-weight: 700;
+  color: var(--rcm-text);
+}
+
+.rcm-progress-track {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #e2e8f0;
+}
+
+.rcm-progress-fill {
+  height: 100%;
+  border-radius: 30px;
+  background: #6366f1;
+  transition: width 0.35s ease;
+}
+
+.rcm-progress-unavailable {
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: var(--rcm-muted);
+  font-size: 11px;
+}
+
+
+/* ==========================================
+   Skill Preview
+========================================== */
+
+.rcm-skill-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rcm-skill-preview-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.rcm-skill-preview-group h4 {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--rcm-text);
+}
+
+.rcm-skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.rcm-skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+.rcm-skill-tag svg {
+  flex-shrink: 0;
+}
+
+.rcm-skill-detected {
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.rcm-skill-review {
+  border: 1px solid #fde68a;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.rcm-skill-more {
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: var(--rcm-muted);
+  font-size: 11px;
+}
+
+
+/* ==========================================
+   Restricted and Partial Evidence
+========================================== */
+
+.rcm-restricted-evidence {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  background: #f8fafc;
+  color: #475569;
+}
+
+.rcm-restricted-evidence svg {
+  flex-shrink: 0;
+}
+
+.rcm-restricted-evidence strong {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.rcm-restricted-evidence p {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--rcm-muted);
+}
+
+.rcm-partial-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.rcm-partial-notice svg {
+  flex-shrink: 0;
+}
+
+.rcm-partial-notice p {
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+
+/* ==========================================
+   Ranking Card Footer
+========================================== */
+
+.rcm-ranking-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--rcm-border);
+}
+
+.rcm-review-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--rcm-muted);
+}
+
+.rcm-view-details-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border: 1px solid #c7d2fe;
+  border-radius: 9px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.rcm-view-details-button:hover {
+  background: #e0e7ff;
+}
+
+
+/* ==========================================
+   Responsive Ranking Cards
+========================================== */
+
+@media (max-width: 1250px) {
+
+  .rcm-ranking-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 640px) {
+
+  .rcm-ranking-card {
+    padding: 18px;
+    gap: 16px;
+  }
+
+  .rcm-ranking-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .rcm-ranking-name h3 {
+    font-size: 15px;
+  }
+
+  .rcm-ranking-header .rcm-score-circle {
+    width: 80px !important;
+    height: 80px !important;
+  }
+
+  .rcm-score-circle-content strong {
+    font-size: 17px;
+  }
+
+  .rcm-ranking-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .rcm-view-details-button {
+    width: 100%;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .rcm-ranking-card,
+  .rcm-score-progress,
+  .rcm-progress-fill,
+  .rcm-view-details-button {
+    transition: none;
+  }
+
+}
+
+
+
+/* ==========================================
+   Step 259.22 - Candidate Match Details
+========================================== */
+
+.rcm-details-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid #c7d2fe;
+  border-radius: 24px;
+  background: var(--rcm-surface);
+  box-shadow: 0 10px 40px rgba(99, 102, 241, 0.07);
+  scroll-margin-top: 24px;
+}
+
+.rcm-details-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rcm-border);
+}
+
+.rcm-details-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.rcm-details-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 17px;
+  background: linear-gradient(
+    135deg,
+    #6366f1,
+    #4338ca
+  );
+  color: #ffffff;
+}
+
+.rcm-details-heading h2 {
+  font-size: 22px;
+  font-weight: 750;
+  color: var(--rcm-text);
+}
+
+.rcm-details-heading p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--rcm-muted);
+}
+
+.rcm-details-close {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 1px solid var(--rcm-border);
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #475569;
+  cursor: pointer;
+}
+
+.rcm-details-close:hover {
+  background: #e2e8f0;
+}
+
+
+/* ==========================================
+   Candidate Score Summary
+========================================== */
+
+.rcm-details-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.rcm-details-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding: 24px;
+  border: 1px solid #e0e7ff;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    #eef2ff,
+    #ffffff
+  );
+}
+
+.rcm-details-summary-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.rcm-details-summary-info h3 {
+  font-size: 20px;
+  font-weight: 750;
+  color: var(--rcm-text);
+}
+
+.rcm-details-summary-info p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--rcm-muted);
+}
+
+.rcm-details-summary-info strong {
+  color: #4338ca;
+}
+
+
+/* ==========================================
+   Analysis Sections
+========================================== */
+
+.rcm-analysis-section {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--rcm-border);
+  border-radius: 18px;
+  background: var(--rcm-surface);
+}
+
+.rcm-analysis-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.rcm-analysis-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: #eef2ff;
+  color: #6366f1;
+}
+
+.rcm-analysis-heading h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--rcm-text);
+}
+
+.rcm-analysis-heading p {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--rcm-muted);
+}
+
+
+/* ==========================================
+   Analysis Metrics
+========================================== */
+
+.rcm-analysis-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(140px, 1fr)
+  );
+  gap: 12px;
+}
+
+.rcm-analysis-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.rcm-analysis-metric span {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--rcm-muted);
+}
+
+.rcm-analysis-metric strong {
+  font-size: 23px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+  color: var(--rcm-text);
+}
+
+.rcm-analysis-metric .rcm-experience-value {
+  font-size: 16px;
+}
+
+
+/* ==========================================
+   Scoring Breakdown
+========================================== */
+
+.rcm-score-components {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rcm-score-component {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 18px;
+  border: 1px solid var(--rcm-border);
+  border-radius: 12px;
+}
+
+.rcm-score-component-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rcm-score-component-header h4 {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--rcm-text);
+}
+
+.rcm-score-component-header span {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--rcm-muted);
+}
+
+.rcm-score-component-header strong {
+  font-size: 18px;
+  color: #4338ca;
+}
+
+.rcm-component-status {
+  font-size: 11px;
+  color: var(--rcm-muted);
+}
+
+
+/* ==========================================
+   Skill Category Analysis
+========================================== */
+
+.rcm-skill-category {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--rcm-border);
+  border-radius: 14px;
+}
+
+.rcm-skill-category-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.rcm-skill-category-header h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--rcm-text);
+}
+
+.rcm-skill-category-header p {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--rcm-muted);
+}
+
+.rcm-category-score {
+  flex-shrink: 0;
+  font-size: 20px;
+  color: #4338ca;
+}
+
+.rcm-category-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--rcm-muted);
+}
+
+.rcm-analysis-skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rcm-analysis-skill-group h4 {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--rcm-text);
+}
+
+.rcm-skill-unconfirmed {
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.rcm-analysis-muted {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--rcm-muted);
+}
+
+
+/* ==========================================
+   Explainable Matching
+========================================== */
+
+.rcm-explanation-summary {
+  padding: 16px;
+  border-radius: 12px;
+  background: #f8fafc;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #475569;
+  overflow-wrap: anywhere;
+}
+
+.rcm-explanation-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+}
+
+.rcm-explanation-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.rcm-explanation-heading h4 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rcm-explanation-group ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.rcm-explanation-group li {
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.rcm-explanation-strength {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.rcm-explanation-review {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.rcm-explanation-information {
+  background: #f8fafc;
+  color: #475569;
+}
+
+
+/* ==========================================
+   Analysis Notes
+========================================== */
+
+.rcm-analysis-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  background: #f8fafc;
+  color: #475569;
+}
+
+.rcm-analysis-note svg {
+  flex-shrink: 0;
+  color: #6366f1;
+}
+
+.rcm-analysis-note p {
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.rcm-analysis-note strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+
+/* ==========================================
+   Restricted Candidate Analysis
+========================================== */
+
+.rcm-details-restricted {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 42px 24px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 18px;
+  background: #f8fafc;
+  text-align: center;
+}
+
+.rcm-details-lock-icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 22px;
+  background: #e2e8f0;
+  color: #64748b;
+}
+
+.rcm-details-restricted h3 {
+  font-size: 19px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.rcm-details-restricted p {
+  max-width: 460px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #64748b;
+}
+
+.rcm-details-restricted span {
+  padding: 7px 14px;
+  border-radius: 20px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+
+/* ==========================================
+   Details Footer
+========================================== */
+
+.rcm-details-footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rcm-border);
+  color: var(--rcm-muted);
+}
+
+.rcm-details-footer svg {
+  flex-shrink: 0;
+  color: #6366f1;
+}
+
+.rcm-details-footer p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+
+/* ==========================================
+   Responsive Candidate Analysis
+========================================== */
+
+@media (max-width: 640px) {
+
+  .rcm-details-panel {
+    padding: 16px;
+    gap: 18px;
+    border-radius: 18px;
+  }
+
+  .rcm-details-heading {
+    gap: 10px;
+  }
+
+  .rcm-details-heading h2 {
+    font-size: 17px;
+  }
+
+  .rcm-details-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+
+  .rcm-details-summary {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .rcm-details-summary-info {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+
+  .rcm-analysis-section {
+    padding: 16px;
+    gap: 18px;
+  }
+
+  .rcm-analysis-metric-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .rcm-analysis-metric {
+    padding: 12px;
+  }
+
+  .rcm-skill-category,
+  .rcm-score-component,
+  .rcm-explanation-group {
+    padding: 14px;
+  }
+
+  .rcm-category-score {
+    font-size: 17px;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .rcm-analysis-metric-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* ==========================================
+   Step 259.23 - Matching Filters
+========================================== */
+
+.rcm-matching-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid var(--rcm-border);
+  border-radius: 20px;
+  background: var(--rcm-surface);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.035);
+}
+
+.rcm-filters-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.rcm-filters-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rcm-filters-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: #eef2ff;
+  color: #6366f1;
+}
+
+.rcm-filters-heading h2 {
+  font-size: 19px;
+  font-weight: 750;
+  color: var(--rcm-text);
+}
+
+.rcm-filters-heading p {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--rcm-muted);
+}
+
+.rcm-active-filter-count {
+  padding: 7px 12px;
+  border: 1px solid #c7d2fe;
+  border-radius: 30px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+
+/* ==========================================
+   Filter Controls
+========================================== */
+
+.rcm-filter-controls {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+  gap: 16px;
+}
+
+.rcm-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rcm-filter-field label {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--rcm-text);
+}
+
+.rcm-filter-search-wrapper,
+.rcm-filter-select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.rcm-filter-search-wrapper input,
+.rcm-filter-select-wrapper select {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 13px 40px 13px 42px;
+  border: 1px solid var(--rcm-border);
+  border-radius: 11px;
+  background: #f8fafc;
+  color: var(--rcm-text);
+  font-size: 12px;
+  font-weight: 500;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.rcm-filter-search-wrapper input::placeholder {
+  color: #64748b;
+}
+
+.rcm-filter-search-wrapper input:focus,
+.rcm-filter-select-wrapper select:focus {
+  outline: none;
+  border-color: #818cf8;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.rcm-filter-select-wrapper select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.rcm-filter-leading-icon {
+  position: absolute;
+  left: 13px;
+  color: #6366f1;
+  pointer-events: none;
+}
+
+.rcm-filter-chevron {
+  position: absolute;
+  right: 13px;
+  color: var(--rcm-muted);
+  pointer-events: none;
+}
+
+.rcm-filter-search-wrapper
+input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.rcm-clear-search {
+  position: absolute;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.rcm-clear-search:hover {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+
+/* ==========================================
+   Active Filter Tags
+========================================== */
+
+.rcm-active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.rcm-active-filter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 8px 11px;
+  border: 1px solid #c7d2fe;
+  border-radius: 8px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rcm-active-filter-tag span {
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.rcm-active-filter-tag svg {
+  flex-shrink: 0;
+}
+
+.rcm-active-filter-tag:hover {
+  background: #e0e7ff;
+}
+
+
+/* ==========================================
+   Filter Footer
+========================================== */
+
+.rcm-filters-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rcm-border);
+}
+
+.rcm-filter-result-count {
+  font-size: 12px;
+  color: var(--rcm-muted);
+}
+
+.rcm-filter-result-count strong {
+  font-weight: 750;
+  color: var(--rcm-text);
+}
+
+.rcm-reset-filters {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #c7d2fe;
+  border-radius: 9px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.rcm-reset-filters:hover:not(:disabled) {
+  background: #e0e7ff;
+}
+
+.rcm-reset-filters:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rcm-reset-filters:focus-visible,
+.rcm-clear-search:focus-visible,
+.rcm-active-filter-tag:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   Responsive Filters
+========================================== */
+
+@media (max-width: 1200px) {
+
+  .rcm-filter-controls {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .rcm-filter-controls > :first-child {
+    grid-column: 1 / -1;
+  }
+
+}
+
+@media (max-width: 640px) {
+
+  .rcm-matching-filters {
+    padding: 18px;
+    gap: 20px;
+  }
+
+  .rcm-filters-heading h2 {
+    font-size: 16px;
+  }
+
+  .rcm-filters-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+
+  .rcm-filter-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .rcm-filter-search-wrapper input,
+  .rcm-filter-select-wrapper select {
+    font-size: 16px;
+  }
+
+  .rcm-filters-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .rcm-reset-filters {
+    width: 100%;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .rcm-filter-search-wrapper input,
+  .rcm-filter-select-wrapper select,
+  .rcm-reset-filters {
+    transition: none;
+  }
+
+}
+
+/* ==========================================
+   Step 259.24 - Loading and Feedback States
+========================================== */
+
+.rcm-skeleton-container,
+.rcm-skeleton-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.rcm-skeleton-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rcm-muted);
+}
+
+.rcm-skeleton-block {
+  position: relative;
+  max-width: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e2e8f0;
+}
+
+.rcm-skeleton-block::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.7),
+    transparent
+  );
+  animation: rcm-skeleton-shimmer 1.7s infinite;
+}
+
+@keyframes rcm-skeleton-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.rcm-skeleton-panel,
+.rcm-skeleton-stat,
+.rcm-skeleton-candidate {
+  padding: 24px;
+  min-width: 0;
+  border: 1px solid var(--rcm-border);
+  border-radius: 18px;
+  background: var(--rcm-surface);
+}
+
+.rcm-skeleton-panel,
+.rcm-skeleton-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rcm-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.rcm-skeleton-filter-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 14px;
+}
+
+.rcm-skeleton-candidate {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.rcm-skeleton-circle {
+  border-radius: 50%;
+}
+
+.rcm-skeleton-candidate-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+
+/* ==========================================
+   Error and Empty State Panels
+========================================== */
+
+.rcm-feedback-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 300px;
+  padding: 44px 24px;
+  border: 1px solid var(--rcm-border);
+  border-radius: 20px;
+  background: var(--rcm-surface);
+  text-align: center;
+}
+
+.rcm-feedback-icon {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  border-radius: 24px;
+}
+
+.rcm-error-icon {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.rcm-empty-icon {
+  background: #eef2ff;
+  color: #6366f1;
+}
+
+.rcm-feedback-panel h2 {
+  font-size: 21px;
+  font-weight: 750;
+  color: var(--rcm-text);
+}
+
+.rcm-feedback-panel p {
+  max-width: 440px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--rcm-muted);
+  overflow-wrap: anywhere;
+}
+
+.rcm-feedback-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 20px;
+  border: 1px solid #6366f1;
+  border-radius: 10px;
+  background: #6366f1;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.rcm-feedback-button:hover:not(:disabled) {
+  background: #4f46e5;
+}
+
+.rcm-feedback-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.rcm-feedback-outline {
+  background: #eef2ff;
+  color: #4338ca;
+  border-color: #c7d2fe;
+}
+
+.rcm-feedback-outline:hover:not(:disabled) {
+  background: #e0e7ff;
+}
+
+.rcm-feedback-button:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 4px;
+}
+
+
+/* ==========================================
+   Responsive Loading and Feedback
+========================================== */
+
+@media (max-width: 1100px) {
+  .rcm-skeleton-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .rcm-skeleton-panel,
+  .rcm-skeleton-stat,
+  .rcm-skeleton-candidate {
+    padding: 16px;
+  }
+
+  .rcm-skeleton-grid {
+    gap: 10px;
+  }
+
+  .rcm-skeleton-filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rcm-skeleton-candidate {
+    gap: 14px;
+  }
+
+  .rcm-feedback-panel {
+    min-height: 260px;
+    padding: 30px 18px;
+  }
+
+  .rcm-feedback-panel h2 {
+    font-size: 18px;
+  }
+
+  .rcm-feedback-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rcm-skeleton-block::after {
+    animation: none;
+  }
+
+  .rcm-feedback-button {
+    transition: none;
+  }
+}

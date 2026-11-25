@@ -5,7 +5,6 @@ import {
   Navigate,
 } from 'react-router-dom'
 
-import RecruiterProfile from '@/pages/recruiter/RecruiterProfile'
 // ==========================================
 // Layouts
 // ==========================================
@@ -14,20 +13,17 @@ import MainLayout from '@/layouts/MainLayout'
 import CandidateLayout from '@/layouts/CandidateLayout'
 import RecruiterLayout from '@/layouts/RecruiterLayout'
 
-
 // ==========================================
 // Protected Routes
 // ==========================================
 
 import ProtectedRoute from '@/routes/ProtectedRoute'
 
-
 // ==========================================
 // Public Pages
 // ==========================================
 
 import HomePage from '@/pages/public/HomePage'
-
 
 // ==========================================
 // Candidate Pages
@@ -49,13 +45,13 @@ import CandidateApplications from '@/pages/candidate/CandidateApplications'
 import CandidateNotifications from '@/pages/candidate/CandidateNotifications'
 import CandidateSettings from '@/pages/candidate/CandidateSettings'
 
-
 // ==========================================
 // Recruiter Pages
 // ==========================================
 
 import RecruiterDashboard from '@/pages/recruiter/RecruiterDashboard'
-
+import RecruiterProfile from '@/pages/recruiter/RecruiterProfile'
+import RecruiterCandidateMatching from '@/pages/recruiter/RecruiterCandidateMatching'
 
 // ==========================================
 // Authentication Pages
@@ -64,7 +60,6 @@ import RecruiterDashboard from '@/pages/recruiter/RecruiterDashboard'
 import LoginPage from '@/pages/auth/LoginPage'
 import RegisterPage from '@/pages/auth/RegisterPage'
 
-
 // ==========================================
 // Error Pages
 // ==========================================
@@ -72,17 +67,13 @@ import RegisterPage from '@/pages/auth/RegisterPage'
 import NotFoundPage from '@/pages/errors/NotFoundPage'
 import ForbiddenPage from '@/pages/errors/ForbiddenPage'
 
-
 // ==========================================
 // Common Components
 // ==========================================
 
 import PlaceholderPage from '@/components/common/PlaceholderPage'
-
 import CandidatePlaceholderPage from '@/components/candidate/common/CandidatePlaceholderPage'
-
 import RecruiterPlaceholderPage from '@/components/recruiter/common/RecruiterPlaceholderPage'
-
 
 // ==========================================
 // Development Test Pages
@@ -90,7 +81,6 @@ import RecruiterPlaceholderPage from '@/components/recruiter/common/RecruiterPla
 
 import ApiTestPage from '@/pages/public/ApiTestPage'
 import AuthTestPage from '@/pages/public/AuthTestPage'
-
 
 // ==========================================
 // Public Routes
@@ -115,15 +105,12 @@ const publicRoutes = [
   },
 ]
 
-
 // ==========================================
 // Application Routes
 // ==========================================
 
 function AppRoutes() {
-
   return (
-
     <Routes>
 
       {/* =====================================
@@ -138,7 +125,6 @@ function AppRoutes() {
         />
 
         {publicRoutes.map((route) => (
-
           <Route
             key={route.path}
             path={route.path}
@@ -149,7 +135,6 @@ function AppRoutes() {
               />
             }
           />
-
         ))}
 
       </Route>
@@ -186,7 +171,7 @@ function AppRoutes() {
 
           {/* =====================================
               Recruiter Dashboard
-              Step 253 - Integrated
+              Step 253 - Completed
           ====================================== */}
 
           <Route
@@ -197,7 +182,7 @@ function AppRoutes() {
 
           {/* =====================================
               Recruiter Professional Profile
-              Step 254 - Pending
+              Step 254 - Completed
           ====================================== */}
 
           <Route
@@ -252,12 +237,12 @@ function AppRoutes() {
 
           {/* =====================================
               AI Candidate Matching
-              Step 259 - Pending
+              Step 259 - Integrated
           ====================================== */}
 
           <Route
             path="candidate-matching"
-            element={<RecruiterPlaceholderPage />}
+            element={<RecruiterCandidateMatching />}
           />
 
 
@@ -541,9 +526,7 @@ function AppRoutes() {
       ====================================== */}
 
       {import.meta.env.DEV && (
-
         <>
-
           <Route
             path="/api-test"
             element={<ApiTestPage />}
@@ -553,9 +536,7 @@ function AppRoutes() {
             path="/auth-test"
             element={<AuthTestPage />}
           />
-
         </>
-
       )}
 
 
@@ -579,7 +560,6 @@ function AppRoutes() {
       />
 
     </Routes>
-
   )
 }
 
