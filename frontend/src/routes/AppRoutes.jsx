@@ -5,7 +5,7 @@ import {
   Navigate,
 } from 'react-router-dom'
 
-
+import RecruiterProfile from '@/pages/recruiter/RecruiterProfile'
 // ==========================================
 // Layouts
 // ==========================================
@@ -202,7 +202,7 @@ function AppRoutes() {
 
           <Route
             path="profile"
-            element={<RecruiterPlaceholderPage />}
+            element={<RecruiterProfile />}
           />
 
 

@@ -1,0 +1,122 @@
+
+/* ==========================================
+   Recruiter Professional Profile
+   HireSmart
+========================================== */
+
+.recruiter-profile-page {
+    width: 100%;
+    min-width: 0;
+    max-width: 1600px;
+    margin-inline: auto;
+}
+
+
+/* ==========================================
+   Profile Content
+========================================== */
+
+.recruiter-profile-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+
+/* ==========================================
+   Responsive Profile Grid
+========================================== */
+
+.recruiter-profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+
+/* ==========================================
+   Main and Sidebar Columns
+========================================== */
+
+.recruiter-profile-main,
+.recruiter-profile-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+
+/* ==========================================
+   Success Notification Animation
+========================================== */
+
+.recruiter-profile-notice {
+    animation: recruiter-profile-notice-in
+        250ms ease-out both;
+}
+
+@keyframes recruiter-profile-notice-in {
+
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ==========================================
+   Desktop Layout
+========================================== */
+
+@media (min-width: 1280px) {
+
+    .recruiter-profile-grid {
+        grid-template-columns:
+            minmax(0, 1.65fr)
+            minmax(0, 1fr);
+    }
+
+}
+
+
+/* ==========================================
+   Mobile Layout
+========================================== */
+
+@media (max-width: 640px) {
+
+    .recruiter-profile-content,
+    .recruiter-profile-grid,
+    .recruiter-profile-main,
+    .recruiter-profile-sidebar {
+        gap: 16px;
+    }
+
+}
+
+
+/* ==========================================
+   Accessibility
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .recruiter-profile-notice {
+        animation: none;
+    }
+
+    .recruiter-profile-page .animate-pulse,
+    .recruiter-profile-page .animate-spin {
+        animation: none;
+    }
+
+}

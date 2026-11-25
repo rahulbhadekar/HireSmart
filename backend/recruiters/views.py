@@ -17,7 +17,7 @@ from .services.dashboard_service import (
 
 
 # ==========================================
-# Recruiter Profile API
+# Step 254 - Recruiter Profile API
 # ==========================================
 
 class RecruiterProfileView(generics.RetrieveUpdateAPIView):
@@ -36,12 +36,101 @@ class RecruiterProfileView(generics.RetrieveUpdateAPIView):
         "options",
     ]
 
+
+    # ======================================
+    # Retrieve Authenticated Recruiter
+    # ======================================
+
     def get_object(self):
 
-        return get_object_or_404(
-            RecruiterProfile,
-            user=self.request.user
+        recruiter = get_object_or_404(
+            RecruiterProfile.objects.select_related(
+                "user",
+                "company",
+            ),
+            user=self.request.user,
         )
+
+        self.check_object_permissions(
+            self.request,
+            recruiter,
+        )
+
+        return recruiter
+
+
+    # ======================================
+    # GET - Retrieve Recruiter Profile
+    # ======================================
+
+    def retrieve(self, request, *args, **kwargs):
+
+        recruiter = self.get_object()
+
+        serializer = self.get_serializer(
+            recruiter
+        )
+
+        response = Response(
+            serializer.data
+        )
+
+        return response
+
+
+    # ======================================
+    # PATCH - Update Recruiter Profile
+    # ======================================
+
+    def partial_update(self, request, *args, **kwargs):
+
+        recruiter = self.get_object()
+
+        serializer = self.get_serializer(
+            recruiter,
+            data=request.data,
+            partial=True,
+        )
+
+        serializer.is_valid(
+            raise_exception=True
+        )
+
+        self.perform_update(serializer)
+
+        recruiter.refresh_from_db()
+
+        updated_serializer = self.get_serializer(
+            recruiter
+        )
+
+        return Response(
+            updated_serializer.data
+        )
+
+
+    # ======================================
+    # Prevent Private Profile Data Caching
+    # ======================================
+
+    def finalize_response(
+        self,
+        request,
+        response,
+        *args,
+        **kwargs
+    ):
+
+        response = super().finalize_response(
+            request,
+            response,
+            *args,
+            **kwargs
+        )
+
+        response["Cache-Control"] = "private, no-store"
+
+        return response
 
 
 # ==========================================
