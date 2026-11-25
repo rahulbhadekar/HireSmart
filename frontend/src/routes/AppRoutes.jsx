@@ -1,3 +1,4 @@
+
 import {
   Routes,
   Route,
@@ -47,6 +48,13 @@ import CandidateSavedJobs from '@/pages/candidate/CandidateSavedJobs'
 import CandidateApplications from '@/pages/candidate/CandidateApplications'
 import CandidateNotifications from '@/pages/candidate/CandidateNotifications'
 import CandidateSettings from '@/pages/candidate/CandidateSettings'
+
+
+// ==========================================
+// Recruiter Pages
+// ==========================================
+
+import RecruiterDashboard from '@/pages/recruiter/RecruiterDashboard'
 
 
 // ==========================================
@@ -113,7 +121,9 @@ const publicRoutes = [
 // ==========================================
 
 function AppRoutes() {
+
   return (
+
     <Routes>
 
       {/* =====================================
@@ -128,6 +138,7 @@ function AppRoutes() {
         />
 
         {publicRoutes.map((route) => (
+
           <Route
             key={route.path}
             path={route.path}
@@ -138,6 +149,7 @@ function AppRoutes() {
               />
             }
           />
+
         ))}
 
       </Route>
@@ -145,7 +157,7 @@ function AppRoutes() {
 
       {/* =====================================
           Protected Recruiter Workspace
-          Step 252 - In Progress
+          Step 252
       ====================================== */}
 
       <Route
@@ -174,12 +186,12 @@ function AppRoutes() {
 
           {/* =====================================
               Recruiter Dashboard
-              Step 253 - Pending
+              Step 253 - Integrated
           ====================================== */}
 
           <Route
             path="dashboard"
-            element={<RecruiterPlaceholderPage />}
+            element={<RecruiterDashboard />}
           />
 
 
@@ -529,6 +541,7 @@ function AppRoutes() {
       ====================================== */}
 
       {import.meta.env.DEV && (
+
         <>
 
           <Route
@@ -542,6 +555,7 @@ function AppRoutes() {
           />
 
         </>
+
       )}
 
 
@@ -565,6 +579,7 @@ function AppRoutes() {
       />
 
     </Routes>
+
   )
 }
 

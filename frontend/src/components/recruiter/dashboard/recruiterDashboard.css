@@ -1,0 +1,72 @@
+
+/* ==========================================
+   HireSmart Recruiter Dashboard
+   Step 253
+========================================== */
+
+.recruiter-dashboard {
+  min-width: 0;
+}
+
+.recruiter-dashboard-content {
+  min-width: 0;
+  animation: recruiterDashboardEnter 0.4s ease-out;
+}
+
+.recruiter-dashboard-content > * {
+  min-width: 0;
+}
+
+.recruiter-dashboard-content section {
+  min-width: 0;
+}
+
+
+/* Dashboard Entrance Animation */
+
+@keyframes recruiterDashboardEnter {
+
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+/* Mobile Optimization */
+
+@media (max-width: 640px) {
+
+  .recruiter-dashboard {
+    max-width: 100%;
+  }
+
+  .recruiter-dashboard-content {
+    max-width: 100%;
+  }
+
+}
+
+
+/* Accessibility - Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .recruiter-dashboard-content {
+    animation: none;
+  }
+
+  .recruiter-dashboard *,
+  .recruiter-dashboard *::before,
+  .recruiter-dashboard *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}
