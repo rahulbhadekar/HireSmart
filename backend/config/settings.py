@@ -217,3 +217,65 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 CORS_ALLOW_ALL_ORIGINS = False
+
+# ==========================================
+# HireSmart Environment & Production Security
+# ==========================================
+import os as _security_os
+from django.core.exceptions import ImproperlyConfigured
+def env_bool(name, default=False):
+    return _security_os.getenv(
+        name, str(default)
+    ).strip().lower() in ("true", "1", "yes", "on")
+def env_list(name, default=""):
+    return [
+        value.strip()
+        for value in _security_os.getenv(name, default).split(",")
+        if value.strip()
+    ]
+DEBUG = env_bool("DJANGO_DEBUG", True)
+ALLOWED_HOSTS = env_list(
+    "DJANGO_ALLOWED_HOSTS",
+    "localhost,127.0.0.1,[::1]" if DEBUG else "",
+)
+CORS_ALLOW_ALL_ORIGINS = False
+CORS_ALLOWED_ORIGINS = env_list(
+    "DJANGO_CORS_ALLOWED_ORIGINS",
+    "http://localhost:5173,http://127.0.0.1:5173"
+    if DEBUG else "",
+)
+CSRF_TRUSTED_ORIGINS = env_list(
+    "DJANGO_CSRF_TRUSTED_ORIGINS"
+)
+SECURE_CONTENT_TYPE_NOSNIFF = True
+X_FRAME_OPTIONS = "DENY"
+SECURE_REFERRER_POLICY = "same-origin"
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_SAMESITE = "Lax"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+if not DEBUG:
+    if not ALLOWED_HOSTS or "*" in ALLOWED_HOSTS:
+        raise ImproperlyConfigured(
+            "Configure explicit DJANGO_ALLOWED_HOSTS."
+        )
+    if not _security_os.getenv("DJANGO_SECRET_KEY"):
+        raise ImproperlyConfigured(
+            "DJANGO_SECRET_KEY is required in production."
+        )
+    SECURE_SSL_REDIRECT = env_bool(
+        "DJANGO_SECURE_SSL_REDIRECT", True
+    )
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = int(
+        _security_os.getenv("DJANGO_HSTS_SECONDS", "0")
+    )
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+    SECURE_HSTS_PRELOAD = False
+    # Enable only behind a trusted proxy that
+    # correctly sanitizes the forwarded header.
+    if env_bool("DJANGO_TRUST_PROXY_SSL", False):
+        SECURE_PROXY_SSL_HEADER = (
+            "HTTP_X_FORWARDED_PROTO", "https"
+        )

@@ -1,10 +1,10 @@
-from django.db.models import Q
+from django.db.models import Q, Exists, OuterRef
 
 from rest_framework import generics, serializers
 from rest_framework.permissions import AllowAny
 from rest_framework.pagination import PageNumberPagination
 
-from .models import Job
+from .models import Job, JobSkill
 
 from .public_serializers import (
     PublicJobListSerializer,
@@ -154,11 +154,15 @@ def filter_public_jobs(queryset, filters):
 
         for term in search.split():
 
+            matching_skills = JobSkill.objects.filter(
+                job_id=OuterRef("pk"),
+                skill__name__icontains=term,
+            )
             queryset = queryset.filter(
                 Q(title__icontains=term)
                 | Q(description__icontains=term)
                 | Q(company__name__icontains=term)
-                | Q(job_skills__skill__name__icontains=term)
+                | Q(Exists(matching_skills))
             )
 
     # Location filter

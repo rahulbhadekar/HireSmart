@@ -1,3 +1,4 @@
+import { lazy } from 'react'
 
 import {
   Routes,
@@ -24,52 +25,52 @@ import ProtectedRoute from '@/routes/ProtectedRoute'
 // ==========================================
 
 import HomePage from '@/pages/public/HomePage'
-import FindJobsPage from '@/pages/public/FindJobsPage'
-import JobDetailsPage from '@/pages/public/JobDetailsPage'
-import AboutPage from '@/pages/public/AboutPage'
-import ContactPage from '@/pages/public/ContactPage'
+
+
+
+
 
 // ==========================================
 // Candidate Pages
 // ==========================================
 
-import CandidateDashboard from '@/pages/candidate/CandidateDashboard'
-import CandidateProfile from '@/pages/candidate/CandidateProfile'
-import CandidateSkills from '@/pages/candidate/CandidateSkills'
-import CandidateEducation from '@/pages/candidate/CandidateEducation'
-import CandidateExperience from '@/pages/candidate/CandidateExperience'
-import CandidateResumes from '@/pages/candidate/CandidateResumes'
-import CandidateResumeAnalysis from '@/pages/candidate/CandidateResumeAnalysis'
-import CandidateJobMatchAnalysis from '@/pages/candidate/CandidateJobMatchAnalysis'
-import CandidateSkillGapAnalysis from '@/pages/candidate/CandidateSkillGapAnalysis'
-import CandidateJobRecommendations from '@/pages/candidate/CandidateJobRecommendations'
-import CandidateResumeImprovements from '@/pages/candidate/CandidateResumeImprovements'
-import CandidateSavedJobs from '@/pages/candidate/CandidateSavedJobs'
-import CandidateApplications from '@/pages/candidate/CandidateApplications'
-import CandidateNotifications from '@/pages/candidate/CandidateNotifications'
-import CandidateSettings from '@/pages/candidate/CandidateSettings'
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // ==========================================
 // Recruiter Pages
 // ==========================================
 
-import RecruiterDashboard from '@/pages/recruiter/RecruiterDashboard'
-import RecruiterProfile from '@/pages/recruiter/RecruiterProfile'
-import RecruiterCandidateMatching from '@/pages/recruiter/RecruiterCandidateMatching'
+
+
+
 
 // ==========================================
 // Authentication Pages
 // ==========================================
 
-import LoginPage from '@/pages/auth/LoginPage'
-import RegisterPage from '@/pages/auth/RegisterPage'
+
+
 
 // ==========================================
 // Error Pages
 // ==========================================
 
-import NotFoundPage from '@/pages/errors/NotFoundPage'
-import ForbiddenPage from '@/pages/errors/ForbiddenPage'
+
+
 
 // ==========================================
 // Common Components
@@ -83,8 +84,8 @@ import RecruiterPlaceholderPage from '@/components/recruiter/common/RecruiterPla
 // Development Test Pages
 // ==========================================
 
-import ApiTestPage from '@/pages/public/ApiTestPage'
-import AuthTestPage from '@/pages/public/AuthTestPage'
+
+
 
 // ==========================================
 // Public Routes
@@ -96,6 +97,65 @@ import AuthTestPage from '@/pages/public/AuthTestPage'
 // Application Routes
 // ==========================================
 
+// ==========================================
+// Lazy Loaded Pages
+// Step 266 - Route Based Code Splitting
+// ==========================================
+const FindJobsPage = lazy(() => import('@/pages/public/FindJobsPage'))
+
+const JobDetailsPage = lazy(() => import('@/pages/public/JobDetailsPage'))
+
+const AboutPage = lazy(() => import('@/pages/public/AboutPage'))
+
+const ContactPage = lazy(() => import('@/pages/public/ContactPage'))
+
+const CandidateDashboard = lazy(() => import('@/pages/candidate/CandidateDashboard'))
+
+const CandidateProfile = lazy(() => import('@/pages/candidate/CandidateProfile'))
+
+const CandidateSkills = lazy(() => import('@/pages/candidate/CandidateSkills'))
+
+const CandidateEducation = lazy(() => import('@/pages/candidate/CandidateEducation'))
+
+const CandidateExperience = lazy(() => import('@/pages/candidate/CandidateExperience'))
+
+const CandidateResumes = lazy(() => import('@/pages/candidate/CandidateResumes'))
+
+const CandidateResumeAnalysis = lazy(() => import('@/pages/candidate/CandidateResumeAnalysis'))
+
+const CandidateJobMatchAnalysis = lazy(() => import('@/pages/candidate/CandidateJobMatchAnalysis'))
+
+const CandidateSkillGapAnalysis = lazy(() => import('@/pages/candidate/CandidateSkillGapAnalysis'))
+
+const CandidateJobRecommendations = lazy(() => import('@/pages/candidate/CandidateJobRecommendations'))
+
+const CandidateResumeImprovements = lazy(() => import('@/pages/candidate/CandidateResumeImprovements'))
+
+const CandidateSavedJobs = lazy(() => import('@/pages/candidate/CandidateSavedJobs'))
+
+const CandidateApplications = lazy(() => import('@/pages/candidate/CandidateApplications'))
+
+const CandidateNotifications = lazy(() => import('@/pages/candidate/CandidateNotifications'))
+
+const CandidateSettings = lazy(() => import('@/pages/candidate/CandidateSettings'))
+
+const RecruiterDashboard = lazy(() => import('@/pages/recruiter/RecruiterDashboard'))
+
+const RecruiterProfile = lazy(() => import('@/pages/recruiter/RecruiterProfile'))
+
+const RecruiterCandidateMatching = lazy(() => import('@/pages/recruiter/RecruiterCandidateMatching'))
+
+const LoginPage = lazy(() => import('@/pages/auth/LoginPage'))
+
+const RegisterPage = lazy(() => import('@/pages/auth/RegisterPage'))
+
+const NotFoundPage = lazy(() => import('@/pages/errors/NotFoundPage'))
+
+const ForbiddenPage = lazy(() => import('@/pages/errors/ForbiddenPage'))
+
+const ApiTestPage = lazy(() => import('@/pages/public/ApiTestPage'))
+
+const AuthTestPage = lazy(() => import('@/pages/public/AuthTestPage'))
 function AppRoutes() {
   return (
     <Routes>
