@@ -142,3 +142,54 @@ export async function getMyApplications({
     applications,
   }
 }
+
+// ==========================================
+// Apply for a Job
+// ==========================================
+
+export async function applyForJob(
+  jobId,
+  {
+    coverLetter = '',
+    signal,
+  } = {}
+) {
+
+  const id = Number(jobId)
+
+  if (
+    !Number.isSafeInteger(id) ||
+    id <= 0
+  ) {
+    throw new Error('Invalid job ID.')
+  }
+
+  if (
+    typeof coverLetter !== 'string' ||
+    coverLetter.length > 5000
+  ) {
+    throw new Error('Invalid cover letter.')
+  }
+
+  const response = await api.post(
+    '/applications/apply/',
+    {
+      job: id,
+      cover_letter: coverLetter.trim(),
+    },
+    {
+      signal,
+    }
+  )
+
+  if (
+    !response.data ||
+    !Number.isSafeInteger(response.data.id)
+  ) {
+    throw new Error(
+      'Invalid application response.'
+    )
+  }
+
+  return response.data
+}

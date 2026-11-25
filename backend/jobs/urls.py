@@ -40,3 +40,28 @@ urlpatterns = [
     ),
 
 ]
+
+# ==========================================
+# Public Job Discovery APIs
+# ==========================================
+
+from .public_views import (
+    PublicJobListView,
+    PublicJobDetailView,
+)
+
+urlpatterns += [
+
+    path(
+        "public/",
+        PublicJobListView.as_view(),
+        name="public-job-list"
+    ),
+
+    path(
+        "public/<int:pk>/",
+        PublicJobDetailView.as_view(),
+        name="public-job-detail"
+    ),
+
+]

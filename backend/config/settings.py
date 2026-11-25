@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     "applications",
     "resumes",
     "notifications",
+    "contacts",
 ]
 
 MIDDLEWARE = [

@@ -24,6 +24,10 @@ import ProtectedRoute from '@/routes/ProtectedRoute'
 // ==========================================
 
 import HomePage from '@/pages/public/HomePage'
+import FindJobsPage from '@/pages/public/FindJobsPage'
+import JobDetailsPage from '@/pages/public/JobDetailsPage'
+import AboutPage from '@/pages/public/AboutPage'
+import ContactPage from '@/pages/public/ContactPage'
 
 // ==========================================
 // Candidate Pages
@@ -71,7 +75,7 @@ import ForbiddenPage from '@/pages/errors/ForbiddenPage'
 // Common Components
 // ==========================================
 
-import PlaceholderPage from '@/components/common/PlaceholderPage'
+
 import CandidatePlaceholderPage from '@/components/candidate/common/CandidatePlaceholderPage'
 import RecruiterPlaceholderPage from '@/components/recruiter/common/RecruiterPlaceholderPage'
 
@@ -86,24 +90,7 @@ import AuthTestPage from '@/pages/public/AuthTestPage'
 // Public Routes
 // ==========================================
 
-const publicRoutes = [
-  {
-    path: '/jobs',
-    title: 'Browse Jobs',
-  },
-  {
-    path: '/jobs/:id',
-    title: 'Job Details',
-  },
-  {
-    path: '/about',
-    title: 'About HireSmart',
-  },
-  {
-    path: '/contact',
-    title: 'Contact Us',
-  },
-]
+
 
 // ==========================================
 // Application Routes
@@ -124,18 +111,25 @@ function AppRoutes() {
           element={<HomePage />}
         />
 
-        {publicRoutes.map((route) => (
-          <Route
-            key={route.path}
-            path={route.path}
-            element={
-              <PlaceholderPage
-                title={route.title}
-                description="This page is currently under development."
-              />
-            }
-          />
-        ))}
+        {/* Find Jobs - Step 263 */}
+        <Route
+          path="/jobs"
+          element={<FindJobsPage />}
+        />
+        {/* Job Details - Step 263 */}
+        <Route
+          path="/jobs/:id"
+          element={<JobDetailsPage />}
+        />
+        {/* About Us - Step 264 */}
+        <Route
+          path="/about"
+          element={<AboutPage />}
+        />
+        <Route
+          path="/contact"
+          element={<ContactPage />}
+        />
 
       </Route>
 
