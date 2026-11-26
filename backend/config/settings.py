@@ -279,3 +279,80 @@ if not DEBUG:
         SECURE_PROXY_SSL_HEADER = (
             "HTTP_X_FORWARDED_PROTO", "https"
         )
+
+# HireSmart Cloud Deployment Configuration
+import os
+# Cloud PostgreSQL SSL configuration
+DB_SSLMODE = os.getenv("DB_SSLMODE", "").strip()
+if DB_SSLMODE:
+    DATABASES["default"].setdefault("OPTIONS", {})
+    DATABASES["default"]["OPTIONS"]["sslmode"] = DB_SSLMODE
+DB_CHANNEL_BINDING = os.getenv("DB_CHANNEL_BINDING", "").strip()
+if DB_CHANNEL_BINDING:
+    DATABASES["default"].setdefault("OPTIONS", {})
+    DATABASES["default"]["OPTIONS"]["channel_binding"] = DB_CHANNEL_BINDING
+DATABASES["default"]["CONN_MAX_AGE"] = 0
+# Production static files
+if not DEBUG:
+    whitenoise_middleware = (
+        "whitenoise.middleware.WhiteNoiseMiddleware"
+    )
+    if whitenoise_middleware not in MIDDLEWARE:
+        MIDDLEWARE.insert(1, whitenoise_middleware)
+    if "STORAGES" not in globals():
+        from copy import deepcopy
+        from django.conf import global_settings
+        STORAGES = deepcopy(global_settings.STORAGES)
+    STORAGES["staticfiles"] = {
+        "BACKEND": (
+            "whitenoise.storage."
+            "CompressedManifestStaticFilesStorage"
+        )
+    }
+
+# HireSmart Neon Database Integration
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+if DATABASE_URL:
+    from psycopg.conninfo import conninfo_to_dict
+    cloud_db = conninfo_to_dict(DATABASE_URL)
+    DATABASES["default"] = {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": cloud_db["dbname"],
+        "USER": cloud_db["user"],
+        "PASSWORD": cloud_db["password"],
+        "HOST": cloud_db["host"],
+        "PORT": cloud_db.get("port", "5432"),
+        "CONN_MAX_AGE": 0,
+        "OPTIONS": {
+            "sslmode": "require",
+            "channel_binding": cloud_db.get(
+                "channel_binding", "require"
+            ),
+            "connect_timeout": 15,
+        },
+    }
+if not DEBUG:
+    if not DATABASE_URL:
+        raise RuntimeError(
+            "DATABASE_URL is required in production."
+        )
+    SECURE_HSTS_SECONDS = int(
+        os.getenv("DJANGO_SECURE_HSTS_SECONDS", "0")
+    )
+
+# HireSmart Production Email Configuration
+if not DEBUG:
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+            "OPTIONS": {
+                "host": os.getenv("SMTP_HOST", "127.0.0.1"),
+                "port": int(os.getenv("SMTP_PORT", "587")),
+                "username": os.getenv("SMTP_USERNAME", ""),
+                "password": os.getenv("SMTP_PASSWORD", ""),
+                "use_tls": True,
+                "timeout": 10,
+                "fail_silently": False,
+            },
+        },
+    }
